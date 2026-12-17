@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CTH Strangers — অপরিচিতের সাথে আড্ডা</title>
+<meta name="description" content="Anonymous stranger text and video chat. CYBER TEAM HELP.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg"></div>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo">💬</div>
+    <div>
+      <div class="brand-name">CTH <span>STRANGERS</span></div>
+      <div class="brand-sub">CYBER TEAM HELP</div>
+    </div>
+  </div>
+  <div class="top-right">
+    <div class="online"><span class="dot"></span><span id="onlineCount">0</span> <span data-i18n="online">অনলাইন</span></div>
+    <button id="langBtn" class="chip">EN</button>
+  </div>
+</header>
+
+<!-- HOME / SETUP -->
+<main id="homeView" class="view">
+  <section class="hero card">
+    <h1 data-i18n="heroTitle">অপরিচিত কারো সাথে আড্ডা দাও</h1>
+    <p data-i18n="heroSub">নাম ছাড়া, সাইন-আপ ছাড়া। চ্যাট সংরক্ষণ করা হয় না।</p>
+
+    <label class="lbl" data-i18n="yourName">তোমার নাম / ডাকনাম (ঐচ্ছিক)</label>
+    <input id="nameInput" maxlength="24" placeholder="Stranger" autocomplete="off">
+
+    <label class="lbl" data-i18n="interests">আগ্রহ (কমা দিয়ে, ঐচ্ছিক)</label>
+    <input id="interestInput" maxlength="120" placeholder="music, football, coding" autocomplete="off">
+
+    <label class="lbl" data-i18n="iAm">আমি</label>
+    <div class="seg" id="genderSeg">
+      <button data-val="male" class="on">👨 <span data-i18n="male">ছেলে</span></button>
+      <button data-val="female">👩 <span data-i18n="female">মেয়ে</span></button>
+      <button data-val="other">🧑 <span data-i18n="other">অন্য</span></button>
+    </div>
+
+    <label class="lbl" data-i18n="talkWith">কার সাথে কথা বলতে চাও</label>
+    <div class="seg" id="wantSeg">
+      <button data-val="any" class="on">🌍 <span data-i18n="anyone">যে কেউ</span></button>
+      <button data-val="male">👨 <span data-i18n="male">ছেলে</span></button>
+      <button data-val="female">👩 <span data-i18n="female">মেয়ে</span></button>
+    </div>
+
+    <label class="lbl" data-i18n="myCountry">আমার দেশ</label>
+    <select id="countrySel"></select>
+
+    <label class="lbl" data-i18n="partnerCountry">পার্টনারের দেশ</label>
+    <div class="seg" id="scopeSeg">
+      <button data-val="bd" class="on">🇧🇩 <span data-i18n="onlyBd">শুধু বাংলাদেশ</span></button>
+      <button data-val="worldwide">🌐 <span data-i18n="worldwide">সারা বিশ্ব</span></button>
+      <button data-val="specific">🎯 <span data-i18n="specific">নির্দিষ্ট দেশ</span></button>
+    </div>
+    <select id="specificSel" class="hidden"></select>
+
+    <label class="lbl" data-i18n="mode">চ্যাটের ধরন</label>
+    <div class="seg" id="modeSeg">
+      <button data-val="text" class="on">💬 <span data-i18n="textChat">টেক্সট</span></button>
+      <button data-val="video">📹 <span data-i18n="videoChat">ভিডিও</span></button>
+      <button data-val="any">🎲 <span data-i18n="anyMode">যেকোনো</span></button>
+    </div>
+
+    <label class="check">
+      <input type="checkbox" id="adultCheck">
+      <span data-i18n="adult">আমার বয়স ১৮+ এবং নিয়ম মেনে চলবো</span>
+    </label>
+    <button id="rulesBtn" class="link" data-i18n="rules">নিয়ম দেখো</button>
+
+    <button id="startBtn" class="start" data-i18n="start">চ্যাট শুরু করো →</button>
+    <p id="homeErr" class="err hidden"></p>
+  </section>
+
+  <section class="features">
+    <div class="feat card">🔒<b data-i18n="f1">সম্পূর্ণ অ্যানোনিমাস</b><span data-i18n="f1s">সাইন-আপ নেই, চ্যাট সেভ হয় না</span></div>
+    <div class="feat card">📹<b data-i18n="f2">ভিডিও চ্যাট</b><span data-i18n="f2s">WebRTC সরাসরি পিয়ার-টু-পিয়ার</span></div>
+    <div class="feat card">🛡️<b data-i18n="f3">রিপোর্ট ও ব্লক</b><span data-i18n="f3s">খারাপ আচরণে এক ট্যাপে ব্লক</span></div>
+  </section>
+
+  <footer>Developer: <b>MEHEBUB HASAN SHIMUL</b> · CYBER TEAM HELP</footer>
+</main>
+
+<!-- CHAT -->
+<main id="chatView" class="view hidden">
+  <div class="chat-head card">
+    <div>
+      <div id="partnerTitle">…</div>
+      <div id="partnerSub" class="sub"></div>
+    </div>
+    <div class="head-btns">
+      <button id="reportBtn" class="chip danger">⚠ <span data-i18n="report">রিপোর্ট</span></button>
+      <button id="blockBtn" class="chip danger">🚫 <span data-i18n="block">ব্লক</span></button>
+      <button id="endBtn" class="chip">✕ <span data-i18n="end">শেষ</span></button>
+    </div>
+  </div>
+
+  <div id="videoWrap" class="hidden">
+    <video id="remoteVideo" autoplay playsinline></video>
+    <video id="localVideo" autoplay playsinline muted></video>
+    <div id="videoNote" class="hidden"></div>
+    <div class="video-btns">
+      <button id="muteBtn" class="chip">🎤</button>
+      <button id="camBtn" class="chip">📷</button>
+    </div>
+  </div>
+
+  <div id="searching" class="searching hidden">
+    <div class="radar"></div>
+    <p data-i18n="searching">পার্টনার খুঁজছি…</p>
+    <button id="cancelSearch" class="chip" data-i18n="cancel">বাতিল</button>
+  </div>
+
+  <div id="messages"></div>
+  <div id="typing" class="typing hidden"><span></span><span></span><span></span></div>
+
+  <div class="emoji-row" id="emojiRow"></div>
+  <div class="composer">
+    <button id="nextBtn" class="next" data-i18n="next">পরের জন →</button>
+    <input id="msgInput" maxlength="1000" autocomplete="off" data-i18n-ph="typeHere" placeholder="মেসেজ লেখো…">
+    <button id="sendBtn" class="send">➤</button>
+  </div>
+</main>
+
+<!-- RULES MODAL -->
+<div id="rulesModal" class="modal hidden">
+  <div class="modal-card card">
+    <h2 data-i18n="rulesTitle">নিয়ম</h2>
+    <ul>
+      <li data-i18n="r1">বয়স ১৮+ হতে হবে।</li>
+      <li data-i18n="r2">হয়রানি, ঘৃণা, স্প্যাম, প্রতারণা নিষেধ।</li>
+      <li data-i18n="r3">নিজের ফোন নম্বর, ঠিকানা, পাসওয়ার্ড কাউকে দিও না।</li>
+      <li data-i18n="r4">অশ্লীল আচরণে রিপোর্ট/ব্লক করো।</li>
+      <li data-i18n="r5">চ্যাট সার্ভারে সংরক্ষণ করা হয় না; ভিডিও সরাসরি দুই ডিভাইসের মধ্যে যায়।</li>
+    </ul>
+    <button id="rulesClose" class="start" data-i18n="ok">বুঝেছি</button>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
