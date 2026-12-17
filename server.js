@@ -169,6 +169,6 @@ io.on('connection', (socket) => {
 
 const PORT = process.env.PORT || 3000;
 if (require.main === module) {
-  server.listen(PORT, () => console.log('CTH Strangers Chat running on port ' + PORT));
+  server.listen(PORT, () => console.log('Stranger Video Chat BD running on port ' + PORT));
 }
 module.exports = { app, server, io };

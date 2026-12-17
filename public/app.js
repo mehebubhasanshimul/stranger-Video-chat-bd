@@ -268,3 +268,16 @@ $('camBtn').onclick = () => {
 };
 
 applyLang();
+
+// share / invite
+(function(){
+  const url='https://stranger-video-chat-bd.onrender.com/';
+  const text='অপরিচিতের সাথে ফ্রি টেক্সট ও ভিডিও আড্ডা, সাইন-আপ ছাড়া! Stranger Video Chat BD: ';
+  const set=(id,href)=>{const el=document.getElementById(id); if(el) el.href=href;};
+  set('shareWa','https://wa.me/?text='+encodeURIComponent(text+url));
+  set('shareFb','https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url));
+  set('shareTg','https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text));
+  const btn=document.getElementById('copyLink');
+  if(btn) btn.onclick=async()=>{ try{ await navigator.clipboard.writeText(url); }catch(e){ prompt('লিংক কপি করো:',url); return; }
+    const m=document.getElementById('copyMsg'); if(m){m.classList.remove('hidden'); setTimeout(()=>m.classList.add('hidden'),2500);} };
+})();

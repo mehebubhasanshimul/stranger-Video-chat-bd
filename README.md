@@ -1,8 +1,10 @@
-# CTH Strangers — Anonymous Stranger Chat
+# Stranger Video Chat BD — Anonymous Stranger Chat
 
 অপরিচিত মানুষের সাথে টেক্সট ও ভিডিও আড্ডা। সাইন-আপ নেই, চ্যাট সংরক্ষণ করা হয় না।
 
-**Developer:** MEHEBUB HASAN SHIMUL · **CYBER TEAM HELP**
+**Live:** https://stranger-video-chat-bd.onrender.com
+
+Developer: MEHEBUB HASAN SHIMUL
 
 ## ফিচার
 
@@ -52,3 +54,8 @@ Vercel serverless-এ স্থায়ী Socket.IO চলে না। চা
 - ১৮+ চেক, নিয়ম, রিপোর্ট/ব্লক আছে।
 - মেসেজ সার্ভারে সংরক্ষণ করা হয় না (শুধু মেমোরিতে ম্যাচিং কিউ)।
 - নিজের ফোন/ঠিকানা/পাসওয়ার্ড কাউকে দিও না।
+
+## SEO ও শেয়ার
+- Title/meta/OG/Twitter/canonical/JSON-LD (WebApplication + FAQ), `robots.txt`, `sitemap.xml` আছে।
+- সাইটে WhatsApp/Facebook/Telegram শেয়ার ও লিংক কপি বাটন আছে।
+- Google Search Console-এ সাইট যোগ করে sitemap জমা দিলে সার্চে আসবে।

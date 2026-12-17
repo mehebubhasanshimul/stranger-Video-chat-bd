@@ -71,3 +71,16 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:18px}
 .emoji-btn{border:1px solid rgba(0,120,60,.25);background:#fff;border-radius:99px;padding:5px 10px;font-size:16px;cursor:pointer}
 .emoji-btn:active{transform:scale(.92)}
 #interestInput{width:100%;padding:12px 14px;border:1.5px solid #cfe3d4;border-radius:14px;font-size:15px;background:#fff;outline:none}
+
+/* clean professional simple theme */
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif}
+.card{border-radius:16px}
+.share h2,.info h2{font-size:18px;margin:14px 0 8px}
+.share,.info{margin-top:14px;padding:16px;line-height:1.65}
+.share-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.share-row a,.share-row button{flex:1 1 40%;text-align:center;padding:11px 8px;border-radius:10px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:15px}
+.share-row a:nth-child(1){background:#16a34a}.share-row a:nth-child(3){background:#0284c7}
+.share-row button{background:#334155}
+.info details{border-top:1px solid rgba(128,128,128,.25);padding:9px 0}
+.info summary{cursor:pointer;font-weight:600}
+footer .dev{opacity:.75;font-size:12px}
