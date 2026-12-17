@@ -3,7 +3,7 @@
     "express": "^4.19.2",
     "socket.io": "^4.7.5"
   },
-  "description": "Stranger Video Chat BD \u2014 free anonymous stranger text and video chat in Bangladesh",
+  "description": "Stranger Video Chat BD — free anonymous stranger text and video chat in Bangladesh",
   "devDependencies": {
     "socket.io-client": "^4.7.5"
   },
@@ -14,7 +14,7 @@
   "name": "stranger-video-chat-bd",
   "scripts": {
     "start": "node server.js",
-    "test": "node test/matching.test.js"
+    "test": "node test/matching.test.js && node test/security.test.js"
   },
-  "version": "1.1.0"
+  "version": "1.2.0"
 }
